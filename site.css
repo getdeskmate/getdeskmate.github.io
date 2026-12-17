@@ -758,3 +758,23 @@ footer nav { display: flex; gap: 20px; margin-left: auto; }
 @media (max-width: 760px) {
   .doc { width: calc(100% - 32px); }
 }
+
+/* The phone-only "send it to my computer" panel in the hero. */
+[hidden] { display: none !important; }
+.send {
+  margin-top: 28px;
+  padding: 22px;
+  max-width: 560px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  text-align: left;
+  scroll-margin-top: 84px;
+}
+.send h2 { font-size: 26px; margin: 0 0 8px; }
+.send p { margin: 0 0 16px; color: var(--muted); }
+.hero .send .cta { display: grid; grid-template-columns: 1fr; justify-items: stretch; gap: 10px; margin: 0; }
+@media (max-width: 760px) { .hero:has(.send:not([hidden])) { padding-top: 32px; } }
+.send .btn { width: 100%; min-height: 48px; justify-content: center; text-align: center; }
+.send .note { margin: 14px 0 0; }

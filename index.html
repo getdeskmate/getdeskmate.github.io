@@ -3,20 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Deskmate</title>
-<meta name="description" content="Deskmate reads your Google Classroom and puts every test on your calendar and builds study blocks around the time you actually have. Free to start, for Mac and Windows.">
+<title>Deskmate: practice tests and flashcards from your own classes</title>
+<meta name="description" content="Deskmate reads your Google Classroom and makes practice tests, flashcards and video lessons from your own classes. Free to start, for Mac and Windows.">
 <link rel="icon" href="icon.png">
-<meta property="og:title" content="Deskmate">
-<meta property="og:description" content="Homework that plans itself. Deskmate reads your Google Classroom and builds a study plan around the time you actually have.">
-<meta property="og:image" content="icon.png">
+<meta property="og:title" content="Deskmate: practice tests from your own classes">
+<meta property="og:url" content="https://getdeskmate.github.io/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta property="og:description" content="Practice tests, flashcards and video lessons made from your Google Classroom. Free to start, for Mac and Windows.">
+<meta property="og:image" content="https://getdeskmate.github.io/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
 <!-- The ?v= on these two has to change whenever site.css or theme.js does.
      Browsers keep the old file for ten minutes otherwise, and a new page with
      old styling shows the plans as a bare list. -->
-<link rel="stylesheet" href="site.css?v=mxcww04m">
-<script src="theme.js?v=mxcww04m"></script>
+<link rel="stylesheet" href="site.css?v=phone1">
+<script src="theme.js?v=phone1"></script>
 </head>
 <body>
 
@@ -41,13 +44,25 @@
 <main>
   <section class="hero">
     <div class="wrap">
-      <h1 class="rise">Homework that plans itself.</h1>
-      <p class="lead rise">Deskmate reads your Google Classroom and builds a study plan around the time you actually have.</p>
+      <h1 class="rise">Practice tests made from your own classes.</h1>
+      <p class="lead rise">Deskmate reads your Google Classroom, then makes the practice tests, flashcards and video lessons for what you are actually being tested on.</p>
       <div class="cta rise">
         <a class="btn" href="#get" id="heroGet">Download Deskmate</a>
         <a class="btn secondary" href="#does">What it does</a>
       </div>
-      <p class="note rise">Free to start, with no card. For Mac and Windows.</p>
+      <p class="note rise">Free to start, with no card. Needs a Mac or Windows computer. School Chromebooks and phones can't run it yet.</p>
+      <!-- Phones only (the script below shows it). Deskmate installs on a
+           computer, so a phone visitor gets a way to carry the link over. -->
+      <div class="send" id="send" hidden>
+        <h2>Deskmate runs on your computer.</h2>
+        <p>Send yourself the link and open it there.</p>
+        <div class="cta">
+          <button type="button" class="btn" id="sendShare" hidden>Send it to my computer</button>
+          <a class="btn" id="sendMail" href="mailto:?subject=Install%20Deskmate&amp;body=https%3A%2F%2Fgetdeskmate.github.io%2F">Email it to myself</a>
+          <button type="button" class="btn secondary" id="sendCopy">Copy the link</button>
+        </div>
+        <p class="note" id="sendNote" role="status">Or type getdeskmate.github.io on your computer.</p>
+      </div>
     </div>
   </section>
 
@@ -59,8 +74,12 @@
       </header>
       <div class="rows">
         <article class="row">
-          <h3>Reads your Classroom</h3>
-          <p>Opens your own Classroom pages in a hidden window, signed in as you, and pulls out every assignment, test and due date. It only ever reads. It cannot post, submit or change anything.</p>
+          <h3>Writes practice tests and flashcards</h3>
+          <p>Practice tests on what your class is covering, answered from the keyboard, with real feedback on what you got wrong and what to go back to. Flashcard sets are filled in from your classwork.</p>
+        </article>
+        <article class="row">
+          <h3>Makes video lessons</h3>
+          <p>Give it a topic, your notes, a Classroom post or a link, and it builds a narrated slide lesson on exactly that, ready to watch the night before.</p>
         </article>
         <article class="row">
           <h3>Puts every test on your calendar</h3>
@@ -71,12 +90,8 @@
           <p>Your free time is turned into study blocks placed ahead of each test. Each block has you pull the answer out of your own memory instead of rereading, which is the kind of studying that sticks. The blocks reshuffle when a test moves.</p>
         </article>
         <article class="row">
-          <h3>Makes video lessons</h3>
-          <p>Give it a topic, your notes, a Classroom post or a link, and it builds a narrated slide lesson on exactly that, ready to watch the night before.</p>
-        </article>
-        <article class="row">
-          <h3>Writes practice tests</h3>
-          <p>Practice tests on what your class is covering, answered from the keyboard, with real feedback on what you got wrong and what to go back to.</p>
+          <h3>Reads your Classroom</h3>
+          <p>Opens your own Classroom pages in a hidden window, signed in as you, and pulls out every assignment, test and due date. It only ever reads. It cannot post, submit or change anything.</p>
         </article>
         <article class="row">
           <h3>Types up your handwriting</h3>
@@ -91,7 +106,7 @@
       <h2>And what it will not do</h2>
       <div class="claims">
         <p class="claim"><b>It never writes to Classroom.</b> <span>It reads your pages as you, and has no way to post, submit or change a single thing in them.</span></p>
-        <p class="claim"><b>Nothing is sold and nothing is tracked.</b> <span>No advertising, no selling your schoolwork on, and nothing handed to an AI company to train on.</span></p>
+        <p class="claim"><b>Your schoolwork is never sold.</b> <span>No advertising, and nothing handed to an AI company to train on. This website counts visits and download clicks as daily totals, with no cookies and nothing about who you are.</span></p>
         <p class="claim"><b>You can delete all of it.</b> <span>One button in Settings erases your assignments, tests, study plan and photographed work from Deskmate, for good.</span></p>
       </div>
     </div>
@@ -198,7 +213,7 @@
   <section id="get" class="band">
     <div class="wrap">
       <h2>Get Deskmate</h2>
-      <p class="version nums" id="version">Reading the latest version.</p>
+      <p class="version nums" id="version">It updates itself once installed.</p>
       <div class="get" id="getCards">
 
         <article class="card" data-os="mac">
@@ -264,6 +279,34 @@
     document.getElementById('heroGet').textContent = label;
     document.getElementById('navGet').textContent = label;
   }
+
+  // On a phone: swap the download buttons for a way to send the link to a
+  // computer. The link keeps the app they came from, so the computer visit is
+  // counted under it too. Nothing typed here is seen or kept by this page.
+  // (An iPad calls itself a Mac, so it is told apart by its touch screen.)
+  if (/iPhone|iPod|Android|iPad/i.test(ua) || (/Mac/i.test(platform) && navigator.maxTouchPoints > 1)) (function () {
+    var $ = function (id) { return document.getElementById(id); };
+    var app = /instagram/i.test(ua + document.referrer) ? 'instagram' : /tiktok|musical_ly|bytedance/i.test(ua + document.referrer) ? 'tiktok'
+      : /youtube|youtu\.be/i.test(document.referrer) ? 'youtube' : '';
+    var link = 'https://getdeskmate.github.io/' + (app ? '?utm_source=' + app : '');
+    $('send').hidden = false;
+    $('navGet').textContent = 'Get the link';
+    $('navGet').href = '#send';
+    $('heroGet').parentNode.hidden = true;
+    $('sendMail').href = 'mailto:?subject=' + encodeURIComponent('Install Deskmate') + '&body=' + encodeURIComponent('Open this on your Mac or Windows computer: ' + link);
+    if (navigator.share) {
+      $('sendShare').hidden = false;
+      $('sendMail').classList.add('secondary');
+      $('sendShare').addEventListener('click', function () {
+        navigator.share({ title: 'Deskmate', text: 'Open this on your Mac or Windows computer', url: link }).catch(function () {});
+      });
+    }
+    $('sendCopy').addEventListener('click', function () {
+      var ok = function () { $('sendNote').textContent = 'Copied. Paste it somewhere you can open on your computer.'; };
+      var no = function () { $('sendNote').textContent = 'Could not copy. On your computer, type getdeskmate.github.io'; };
+      if (navigator.clipboard) navigator.clipboard.writeText(link).then(ok, no); else no();
+    });
+  })();
 
   // Adds one to today's total for where this visit came from (an Instagram bio,
   // say), and one when a download button is pressed. It sends those two words
