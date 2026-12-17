@@ -265,6 +265,31 @@
     document.getElementById('navGet').textContent = label;
   }
 
+  // Adds one to today's total for where this visit came from (an Instagram bio,
+  // say), and one when a download button is pressed. It sends those two words
+  // and nothing else: no cookie, no id, nothing about who is visiting.
+  // See supabase/migrations/20261216000000_link_counts.sql.
+  (function () {
+    if (navigator.globalPrivacyControl || navigator.doNotTrack === '1' || location.hostname !== 'getdeskmate.github.io') return;
+    var q = new URLSearchParams(location.search), from = (q.get('utm_source') || '') + ' ' + document.referrer + ' ' + ua;
+    var source = /^ig |instagram/i.test(from) ? 'instagram' : /tiktok|musical_ly|bytedance/i.test(from) ? 'tiktok' : /youtube|youtu\.be/i.test(from) ? 'youtube'
+      : /google\.|bing\.|duckduckgo/i.test(document.referrer) ? 'search' : document.referrer ? 'other' : 'direct';
+    function count(event) {
+      fetch('https://girejbzqcnxxnhglorku.supabase.co/rest/v1/rpc/count_link', {
+        method: 'POST', keepalive: true, referrerPolicy: 'no-referrer',
+        headers: { apikey: 'sb_publishable_e6NNvc5-X2o_CG129Zl70Q_inKyNtR7', 'content-type': 'application/json' },
+        body: JSON.stringify({ p_source: source, p_event: event })
+      }).catch(function () {});
+    }
+    var nav = (performance.getEntriesByType('navigation')[0] || {}).type;
+    var inside = document.referrer.indexOf(location.origin) === 0 || q.has('buy') || nav === 'reload' || nav === 'back_forward';
+    if (!inside) count(/iPhone|iPad|iPod|Android|Mobile/i.test(ua) ? 'visit_phone' : 'visit_computer');
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href*="/releases/latest/download/"]');
+      if (a) count('download');
+    });
+  })();
+
   // The version comes from the latest release in the downloads repo.
   fetch('https://api.github.com/repos/technochan11/school-hub-downloads/releases/latest')
     .then(function (r) { return r.ok ? r.json() : null; })
