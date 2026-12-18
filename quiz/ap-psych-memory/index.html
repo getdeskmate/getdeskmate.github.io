@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AP Psych: Memory, 30 cards</title>
+<meta name="description" content="30 flashcards and a 10-question quiz on the AP Psychology memory unit. Free, no sign-up. Made with Deskmate.">
+<meta name="theme-color" content="#14161a">
+<meta property="og:title" content="AP Psych: Memory, 30 cards">
+<meta property="og:description" content="Flashcards and a 10-question quiz. Say it before you tap.">
+<meta property="og:image" content="https://getdeskmate.github.io/icon.png">
+<link rel="icon" href="../../icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Always dark: the colours are the dark set from ../../site.css, the same
+   ones the shorts use, so the page looks like the video that sent people here. */
+:root {
+  color-scheme: dark;
+  --bg-page: #14161a;
+  --bg: #1e2127;
+  --bg-sunk: #191b20;
+  --bg-hover: #262a32;
+  --text: #e9ecef;
+  --muted: #a6adbb;
+  --border: #2c3038;
+  --accent: #748ffc;
+  --accent-hover: #91a7ff;
+  --accent-soft: #1f2644;
+  --on-accent: #14161a;
+  --ok-border: #51cf66;
+  --ok-fill: #16301c;
+  --ok-text: #69db7c;
+  --bad-border: #ff6b6b;
+  --bad-fill: #3a1d1f;
+  --bad-text: #ff8787;
+  --radius: 10px;
+  --radius-lg: 18px;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --font-head: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-body: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg-page);
+  color: var(--text);
+  font: 400 17px/1.5 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+button { font: inherit; color: inherit; }
+a { color: var(--accent); }
+::selection { background: #34407a; color: var(--text); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.page {
+  width: min(560px, 100%);
+  margin: 0 auto;
+  padding: 20px 16px calc(40px + env(safe-area-inset-bottom));
+}
+
+.brand {
+  display: inline-flex; align-items: center; gap: 10px;
+  min-height: 44px;
+  color: var(--text); text-decoration: none;
+  font-weight: 700; font-size: 16px;
+}
+.brand img { width: 26px; height: 26px; border-radius: 7px; }
+
+h1 {
+  font: 600 clamp(34px, 9vw, 44px)/1.05 var(--font-head);
+  letter-spacing: -0.01em;
+  margin: 18px 0 8px;
+  text-wrap: balance;
+}
+.lede { margin: 0 0 22px; color: var(--muted); font-size: 16px; }
+.lede strong { color: var(--text); font-weight: 600; }
+
+/* Flashcards / Quiz switch */
+.modes {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
+  padding: 4px;
+  background: var(--bg-sunk);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  margin-bottom: 18px;
+}
+.modes button {
+  min-height: 48px;
+  border: 0; border-radius: 10px;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 700; font-size: 16px;
+  cursor: pointer;
+  transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
+}
+.modes button[aria-selected="true"] { background: var(--bg-hover); color: var(--text); }
+
+.meta {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+  font-size: 14px; color: var(--muted);
+  margin: 0 2px 10px;
+  font-variant-numeric: tabular-nums;
+}
+.meta b { color: var(--text); font-weight: 600; }
+.bar { height: 4px; border-radius: 4px; background: var(--border); overflow: hidden; margin-bottom: 14px; }
+.bar i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 4px; transition: width 300ms var(--ease-out); }
+
+/* The flashcard */
+.card-wrap { perspective: 1200px; }
+.card {
+  position: relative;
+  display: block; width: 100%;
+  min-height: 280px;
+  padding: 0; border: 0;
+  background: none;
+  cursor: pointer;
+  text-align: left;
+  transform-style: preserve-3d;
+  transition: transform 300ms var(--ease-out);
+}
+.card.flipped { transform: rotateY(180deg); }
+.face {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 28px 24px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2), 0 14px 34px rgba(0,0,0,0.28);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.face.back { transform: rotateY(180deg); border-color: #3a4566; }
+.term { font: 700 clamp(28px, 8vw, 34px)/1.15 var(--font-body); letter-spacing: -0.01em; text-wrap: balance; }
+.def { font-size: 20px; line-height: 1.45; font-weight: 600; text-wrap: pretty; }
+.def-term { display: block; font-size: 14px; font-weight: 700; color: var(--muted); margin-bottom: 8px; }
+.hint {
+  position: absolute; bottom: 16px; left: 24px; right: 24px;
+  font-size: 13px; color: var(--muted);
+}
+
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 54px; padding: 0 20px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-weight: 700; font-size: 17px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), transform 120ms var(--ease-out);
+}
+.btn:active { transform: scale(0.97); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.btn.got { border-color: var(--ok-border); color: var(--ok-text); background: var(--ok-fill); }
+.btn.miss { border-color: var(--bad-border); color: var(--bad-text); background: var(--bad-fill); }
+.btn.wide { width: 100%; }
+.btn[disabled] { opacity: 0.4; cursor: default; }
+@media (hover: hover) and (pointer: fine) {
+  .modes button:hover:not([aria-selected="true"]) { color: var(--text); }
+  .btn:hover { background: var(--bg-hover); }
+  .btn.primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+  .btn.got:hover { background: #1c3a23; }
+  .btn.miss:hover { background: #46232a; }
+}
+
+/* Quiz */
+.panel {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 22px 20px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2), 0 14px 34px rgba(0,0,0,0.28);
+}
+.q-label { font-size: 15px; font-weight: 600; color: var(--muted); margin: 0 0 6px; }
+.q { font-size: 19px; line-height: 1.45; font-weight: 600; margin: 0 0 16px; text-wrap: pretty; }
+.opts { display: grid; gap: 10px; }
+.opt {
+  display: flex; align-items: center; gap: 12px;
+  width: 100%; min-height: 54px;
+  padding: 10px 14px;
+  border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-sunk);
+  text-align: left; font-weight: 600; font-size: 17px;
+  cursor: pointer;
+  transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+}
+.opt .k {
+  flex: none; display: grid; place-items: center;
+  width: 28px; height: 28px; border-radius: 8px;
+  background: var(--bg-hover); color: var(--muted);
+  font-size: 14px; font-weight: 700;
+}
+.opt .mark { margin-left: auto; font-size: 14px; font-weight: 700; white-space: nowrap; }
+.opt.right { border-color: var(--ok-border); background: var(--ok-fill); color: var(--ok-text); }
+.opt.wrong { border-color: var(--bad-border); background: var(--bad-fill); color: var(--bad-text); }
+.opt[disabled] { cursor: default; }
+.opt[disabled]:not(.right):not(.wrong) { opacity: 0.55; }
+@media (hover: hover) and (pointer: fine) { .opt:not([disabled]):hover { border-color: var(--accent); } }
+
+.feedback {
+  margin-top: 14px; padding: 14px 16px;
+  border-radius: 12px; border: 1px solid var(--border);
+  background: var(--bg-sunk);
+  font-size: 16px;
+}
+.feedback .verdict { display: block; font-weight: 700; margin-bottom: 4px; }
+.feedback.ok .verdict { color: var(--ok-text); }
+.feedback.bad .verdict { color: var(--bad-text); }
+.feedback b { font-weight: 700; }
+
+/* End screens */
+.score {
+  font: 600 clamp(40px, 12vw, 56px)/1 var(--font-head);
+  margin: 0 0 8px;
+  font-variant-numeric: tabular-nums;
+}
+.sub { color: var(--muted); margin: 0 0 4px; }
+.pitch {
+  margin-top: 16px;
+  padding: 22px 20px;
+  border-radius: var(--radius-lg);
+  background: var(--accent-soft);
+  border: 1px solid #34407a;
+}
+.pitch p { margin: 0 0 16px; font-size: 17px; line-height: 1.5; }
+.pitch p strong { color: #c5d0ff; font-weight: 700; }
+.pitch .small { margin: 14px 0 0; font-size: 15px; color: var(--muted); }
+.pitch .small a { font-weight: 600; }
+.again { margin-top: 12px; display: grid; gap: 10px; }
+
+.foot { margin-top: 28px; font-size: 13px; color: var(--muted); text-align: center; }
+.foot a { color: var(--muted); }
+
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+[hidden] { display: none !important; }
+
+.enter { animation: enter 260ms var(--ease-out); }
+@keyframes enter { from { opacity: 0; transform: translateY(6px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .card { transition: none; }
+  .enter { animation: none; }
+  .bar i { transition: none; }
+  .btn:active { transform: none; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+  <a class="brand" href="../../"><img src="../../icon.png" alt="" width="26" height="26">Deskmate</a>
+
+  <h1>AP Psych: Memory, 30 cards</h1>
+  <p class="lede"><strong>Say it before you tap.</strong> Made with Deskmate.</p>
+
+  <div class="modes" role="tablist" aria-label="Study mode">
+    <button type="button" role="tab" id="tabCards" aria-selected="true" aria-controls="cardsView">Flashcards</button>
+    <button type="button" role="tab" id="tabQuiz" aria-selected="false" aria-controls="quizView">Quiz</button>
+  </div>
+
+  <!-- Mode A: flashcards -->
+  <section id="cardsView" role="tabpanel" aria-labelledby="tabCards">
+    <div id="cardsPlay">
+      <div class="meta"><span id="cardCount"></span><span id="cardRedo"></span></div>
+      <div class="bar" aria-hidden="true"><i id="cardBar"></i></div>
+      <div class="card-wrap">
+        <button type="button" class="card" id="card" aria-describedby="cardHint">
+          <span class="face front">
+            <span class="term" id="cardTerm"></span>
+            <span class="hint" id="cardHint">Say the definition out loud, then tap to check.</span>
+          </span>
+          <span class="face back" aria-hidden="true">
+            <span class="def"><span class="def-term" id="cardBackTerm"></span><span id="cardDef"></span></span>
+          </span>
+        </button>
+      </div>
+      <div class="row" id="judge">
+        <button type="button" class="btn miss" id="missBtn" disabled>Missed it</button>
+        <button type="button" class="btn got" id="gotBtn" disabled>Got it</button>
+      </div>
+      <p class="sr" aria-live="polite" id="cardLive"></p>
+    </div>
+
+    <div id="cardsDone" hidden>
+      <div class="panel enter">
+        <p class="score" id="cardsScore"></p>
+        <p class="sub" id="cardsSub"></p>
+        <div class="again">
+          <button type="button" class="btn primary wide" id="toQuiz">Take the 10-question quiz</button>
+          <button type="button" class="btn wide" id="cardsAgain">Go through the cards again</button>
+        </div>
+      </div>
+      <div class="pitch-slot"></div>
+    </div>
+  </section>
+
+  <!-- Mode B: quiz -->
+  <section id="quizView" role="tabpanel" aria-labelledby="tabQuiz" hidden>
+    <div id="quizPlay">
+      <div class="meta"><span id="qCount"></span><span>Score: <b id="qScore">0</b></span></div>
+      <div class="bar" aria-hidden="true"><i id="qBar"></i></div>
+      <div class="panel">
+        <p class="q-label">Which term is this?</p>
+        <p class="q" id="qText"></p>
+        <div class="opts" id="qOpts"></div>
+        <div class="feedback" id="qFeedback" role="status" hidden></div>
+        <button type="button" class="btn primary wide" id="qNext" style="margin-top:14px" hidden>Next question</button>
+      </div>
+    </div>
+
+    <div id="quizDone" hidden>
+      <div class="panel enter">
+        <p class="score" id="quizScore"></p>
+        <p class="sub" id="quizSub"></p>
+        <div class="again">
+          <button type="button" class="btn wide" id="quizAgain">New 10 questions</button>
+        </div>
+      </div>
+      <div class="pitch-slot"></div>
+    </div>
+  </section>
+
+  <template id="pitchTpl">
+    <div class="pitch enter">
+      <p>This page is the same for everyone. Deskmate builds this from <strong>YOUR</strong> teacher's slides and quizzes you on what's on <strong>YOUR</strong> test.</p>
+      <a class="btn primary wide" href="../../#get">Get Deskmate</a>
+      <p class="small">DM <a class="handle" href="#"></a> "setup" and I'll set it up with you.</p>
+    </div>
+  </template>
+
+  <p class="foot">Free, no sign-up, nothing tracked. <a href="../../">getdeskmate.github.io</a></p>
+</main>
+
+<script>
+(function () {
+  // The Instagram handle in "DM @... 'setup'". One place to change it.
+  var HANDLE = 'getdeskmate';
+
+  // g = group: quiz distractors come from the same group first, so the wrong
+  // answers are the ones people actually mix up.
+  var CARDS = [
+    { t: 'Encoding', g: 'stage', d: 'Getting information into memory in the first place, by paying attention to it and making it meaningful.' },
+    { t: 'Storage', g: 'stage', d: 'Keeping encoded information in memory over time so it is there later.' },
+    { t: 'Retrieval', g: 'stage', d: 'Getting information back out of memory when you need it.' },
+    { t: 'Short-term memory', g: 'stage', d: 'Holds a small amount of information, about 7 items, for under 30 seconds unless you rehearse it.' },
+    { t: 'Working memory', g: 'stage', d: 'The active part of short-term memory where you hold and work with information right now, like doing mental math.' },
+    { t: 'Recall', g: 'retr', d: 'Pulling information out of memory without seeing the answer, like on a fill-in-the-blank question.' },
+    { t: 'Recognition', g: 'retr', d: 'Picking out information you learned before when you see it, like on a multiple-choice question.' },
+    { t: 'Relearning', g: 'retr', d: 'Learning something again faster than the first time, which shows some memory was still there.' },
+    { t: 'Serial position effect', g: 'list', d: 'Remembering the first and last items on a list best, and the middle ones worst.' },
+    { t: 'Primacy effect', g: 'list', d: 'Better memory for the first items on a list, because you had time to rehearse them into long-term memory.' },
+    { t: 'Recency effect', g: 'list', d: "Better memory for the last items on a list right after hearing it, because they're still in short-term memory." },
+    { t: 'Chunking', g: 'list', d: 'Grouping items into bigger meaningful units so you can hold more, like FBI-CIA-NBA instead of nine loose letters.' },
+    { t: 'Mnemonic', g: 'list', d: 'A memory trick, like an acronym, rhyme or vivid image, that makes information easier to retrieve.' },
+    { t: 'Long-term potentiation', g: 'type', d: 'When neurons fire together again and again, their connection gets stronger. The likely brain basis of learning and memory.' },
+    { t: 'Explicit memory', g: 'type', d: 'Facts and experiences you can consciously recall and put into words. Also called declarative memory.' },
+    { t: 'Implicit memory', g: 'type', d: 'Memory you use without consciously recalling it, like skills and conditioned responses. Also called nondeclarative memory.' },
+    { t: 'Episodic memory', g: 'type', d: 'Explicit memory of specific events you lived through, like your last birthday party.' },
+    { t: 'Semantic memory', g: 'type', d: 'Explicit memory of general facts and knowledge, like knowing Paris is the capital of France.' },
+    { t: 'Procedural memory', g: 'type', d: 'Implicit memory of how to do things, like riding a bike or typing, without thinking through the steps.' },
+    { t: 'Retroactive interference', g: 'forget', d: 'New learning makes old information harder to recall, like Spanish vocab pushing out the French you learned last year.' },
+    { t: 'Proactive interference', g: 'forget', d: 'Old learning makes new information harder to recall, like typing your old password instead of the new one.' },
+    { t: 'Forgetting curve', g: 'forget', d: 'Ebbinghaus found we forget most new information fast, mostly within the first day, then forgetting levels off.' },
+    { t: 'Spacing effect', g: 'study', d: 'Studying spread out over several sessions beats cramming the same total time into one.' },
+    { t: 'Testing effect', g: 'study', d: 'Quizzing yourself makes memories stronger than rereading. Also called retrieval practice. You are doing it right now.' },
+    { t: 'Misinformation effect', g: 'error', d: 'Misleading information after an event gets built into your memory of it, like hearing "smashed" instead of "hit."' },
+    { t: 'Source amnesia', g: 'error', d: "Remembering something but forgetting where you learned it, like a fact you can't place." },
+    { t: 'Anterograde amnesia', g: 'amnesia', d: 'Being unable to form new memories after a brain injury, while older memories stay.' },
+    { t: 'Retrograde amnesia', g: 'amnesia', d: 'Losing memories from before a brain injury, while new memories can still form.' },
+    { t: 'State-dependent memory', g: 'cue', d: 'Recall is better when your inner state, like your mood, matches the state you were in when you learned it.' },
+    { t: 'Context-dependent memory', g: 'cue', d: 'Recall is better in the same place or setting where you learned it, like taking the test in the room you studied in.' }
+  ];
+  var QUIZ_LEN = 10;
+  var BEST_KEY = 'deskmate-quiz-ap-psych-memory-best';
+
+  function $(id) { return document.getElementById(id); }
+  function shuffle(a) {
+    a = a.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var x = a[i]; a[i] = a[j]; a[j] = x;
+    }
+    return a;
+  }
+  function getBest() { try { var v = parseInt(localStorage.getItem(BEST_KEY), 10); return isNaN(v) ? null : v; } catch (e) { return null; } }
+  function setBest(v) { try { localStorage.setItem(BEST_KEY, String(v)); } catch (e) {} }
+
+  function fillPitch(slot) {
+    if (slot.firstChild) return;
+    var node = $('pitchTpl').content.cloneNode(true);
+    var a = node.querySelector('.handle');
+    a.textContent = '@' + HANDLE;
+    a.href = 'https://ig.me/m/' + HANDLE;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    slot.appendChild(node);
+  }
+
+  /* ---------- Mode switch ---------- */
+  function setMode(mode) {
+    var cards = mode === 'cards';
+    $('tabCards').setAttribute('aria-selected', String(cards));
+    $('tabQuiz').setAttribute('aria-selected', String(!cards));
+    $('cardsView').hidden = !cards;
+    $('quizView').hidden = cards;
+  }
+  $('tabCards').addEventListener('click', function () { setMode('cards'); });
+  $('tabQuiz').addEventListener('click', function () { setMode('quiz'); });
+
+  /* ---------- Mode A: flashcards ---------- */
+  var queue, firstTry, seen, flipped;
+  function startCards() {
+    queue = CARDS.slice();
+    firstTry = 0;
+    seen = {};
+    $('cardsPlay').hidden = false;
+    $('cardsDone').hidden = true;
+    showCard();
+  }
+  function showCard() {
+    var c = queue[0];
+    flipped = false;
+    var card = $('card');
+    // Jump back to the front without animating, so the next definition never shows mid-turn.
+    card.style.transition = 'none';
+    card.classList.remove('flipped');
+    void card.offsetWidth;
+    card.style.transition = '';
+    $('cardTerm').textContent = c.t;
+    $('cardBackTerm').textContent = c.t;
+    $('cardDef').textContent = c.d;
+    card.querySelector('.front').setAttribute('aria-hidden', 'false');
+    card.querySelector('.back').setAttribute('aria-hidden', 'true');
+    card.setAttribute('aria-label', c.t + '. Tap to show the definition.');
+    $('gotBtn').disabled = true;
+    $('missBtn').disabled = true;
+    var done = CARDS.length - Object.keys(seen).filter(function (k) { return seen[k] === 'got'; }).length;
+    var doneCount = CARDS.length - done;
+    $('cardCount').innerHTML = 'Card <b>' + (doneCount + 1) + '</b> of ' + CARDS.length;
+    var redo = queue.filter(function (q) { return seen[q.t] === 'missed'; }).length;
+    $('cardRedo').textContent = redo ? redo + ' coming back' : '';
+    $('cardBar').style.width = (doneCount / CARDS.length * 100) + '%';
+  }
+  function flip() {
+    var card = $('card');
+    flipped = !flipped;
+    card.classList.toggle('flipped', flipped);
+    card.querySelector('.front').setAttribute('aria-hidden', String(flipped));
+    card.querySelector('.back').setAttribute('aria-hidden', String(!flipped));
+    var c = queue[0];
+    card.setAttribute('aria-label', flipped ? c.t + ': ' + c.d : c.t + '. Tap to show the definition.');
+    if (flipped) {
+      $('gotBtn').disabled = false;
+      $('missBtn').disabled = false;
+      $('cardLive').textContent = c.d;
+    }
+  }
+  function judge(got) {
+    if (!flipped) return;
+    var c = queue.shift();
+    if (got) {
+      if (!seen[c.t]) firstTry++;
+      seen[c.t] = 'got';
+    } else {
+      seen[c.t] = 'missed';
+      queue.push(c);
+    }
+    if (queue.length) showCard();
+    else endCards();
+  }
+  function endCards() {
+    $('cardsPlay').hidden = true;
+    $('cardsDone').hidden = false;
+    $('cardsScore').textContent = firstTry + '/30 first try';
+    var missed = CARDS.length - firstTry;
+    $('cardsSub').textContent = missed
+      ? 'You came back to the other ' + missed + ' until you had them. Now check yourself with the quiz.'
+      : 'Every card on the first try. See if it holds up in the quiz.';
+    fillPitch($('cardsDone').querySelector('.pitch-slot'));
+  }
+  $('card').addEventListener('click', flip);
+  $('gotBtn').addEventListener('click', function () { judge(true); });
+  $('missBtn').addEventListener('click', function () { judge(false); });
+  $('cardsAgain').addEventListener('click', startCards);
+  $('toQuiz').addEventListener('click', function () { setMode('quiz'); startQuiz(); window.scrollTo(0, 0); });
+
+  /* ---------- Mode B: quiz ---------- */
+  var qs, qi, score, answered;
+  function startQuiz() {
+    qs = shuffle(CARDS).slice(0, QUIZ_LEN).map(function (c) {
+      var same = shuffle(CARDS.filter(function (o) { return o.g === c.g && o !== c; }));
+      var rest = shuffle(CARDS.filter(function (o) { return o.g !== c.g; }));
+      var wrong = same.slice(0, 2).concat(rest).slice(0, 3);
+      return { card: c, opts: shuffle(wrong.concat([c])) };
+    });
+    qi = 0; score = 0;
+    $('quizPlay').hidden = false;
+    $('quizDone').hidden = true;
+    showQ();
+  }
+  function showQ() {
+    var q = qs[qi];
+    answered = false;
+    $('qCount').innerHTML = 'Question <b>' + (qi + 1) + '</b> of ' + QUIZ_LEN;
+    $('qScore').textContent = score;
+    $('qBar').style.width = (qi / QUIZ_LEN * 100) + '%';
+    $('qText').textContent = q.card.d;
+    var box = $('qOpts');
+    box.innerHTML = '';
+    q.opts.forEach(function (o, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'opt';
+      b.innerHTML = '<span class="k">' + 'ABCD'[i] + '</span><span class="txt"></span><span class="mark"></span>';
+      b.querySelector('.txt').textContent = o.t;
+      b.addEventListener('click', function () { answer(i); });
+      box.appendChild(b);
+    });
+    $('qFeedback').hidden = true;
+    $('qNext').hidden = true;
+  }
+  function answer(i) {
+    if (answered) return;
+    answered = true;
+    var q = qs[qi];
+    var picked = q.opts[i];
+    var ok = picked === q.card;
+    if (ok) score++;
+    $('qScore').textContent = score;
+    var btns = $('qOpts').children;
+    for (var k = 0; k < btns.length; k++) {
+      btns[k].disabled = true;
+      if (q.opts[k] === q.card) { btns[k].classList.add('right'); btns[k].querySelector('.mark').textContent = 'Right answer'; }
+      else if (k === i) { btns[k].classList.add('wrong'); btns[k].querySelector('.mark').textContent = 'Your pick'; }
+    }
+    var fb = $('qFeedback');
+    fb.className = 'feedback ' + (ok ? 'ok' : 'bad');
+    fb.innerHTML = '<span class="verdict"></span><b></b>: <span class="d"></span>';
+    fb.querySelector('.verdict').textContent = ok ? 'Right.' : 'Not quite.';
+    fb.querySelector('b').textContent = q.card.t;
+    fb.querySelector('.d').textContent = q.card.d;
+    fb.hidden = false;
+    var next = $('qNext');
+    next.textContent = qi + 1 < QUIZ_LEN ? 'Next question' : 'See my score';
+    next.hidden = false;
+    next.focus({ preventScroll: true });
+  }
+  function nextQ() {
+    qi++;
+    if (qi < QUIZ_LEN) { showQ(); return; }
+    $('qBar').style.width = '100%';
+    $('quizPlay').hidden = true;
+    $('quizDone').hidden = false;
+    $('quizScore').textContent = 'You got ' + score + '/' + QUIZ_LEN + '.';
+    var best = getBest();
+    var line = score === QUIZ_LEN ? 'Perfect. ' : score >= 7 ? 'Solid. ' : 'Run the flashcards once more and try again. ';
+    if (best !== null && score > best) line += 'New best (it was ' + best + ').';
+    else if (best !== null) line += 'Your best is ' + Math.max(best, score) + '/' + QUIZ_LEN + '.';
+    $('quizSub').textContent = line.trim();
+    if (best === null || score > best) setBest(score);
+    fillPitch($('quizDone').querySelector('.pitch-slot'));
+    window.scrollTo(0, 0);
+  }
+  $('qNext').addEventListener('click', nextQ);
+  $('quizAgain').addEventListener('click', startQuiz);
+
+  /* ---------- Keyboard, for laptops ---------- */
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (!$('cardsView').hidden && !$('cardsPlay').hidden) {
+      if (e.key === '1' || e.key === 'ArrowLeft') judge(false);
+      else if (e.key === '2' || e.key === 'ArrowRight') judge(true);
+    } else if (!$('quizView').hidden && !$('quizPlay').hidden) {
+      var n = 'abcd1234'.indexOf(e.key.toLowerCase());
+      if (n >= 0 && !answered) answer(n % 4);
+    }
+  });
+
+  startCards();
+  startQuiz();
+})();
+</script>
+</body>
+</html>
