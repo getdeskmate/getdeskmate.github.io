@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Practice test on Deskmate</title>
+<meta name="description" content="A practice test a classmate made from your teacher's material. Try the first questions here, then finish it in Deskmate.">
+<meta name="theme-color" content="#14161a">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Practice test on Deskmate">
+<meta property="og:description" content="Made from what your teacher gave you. Try the first questions.">
+<meta property="og:image" content="https://getdeskmate.github.io/icon.png">
+<link rel="icon" href="../icon.png">
+<style>
+/* A shared practice test: https://getdeskmate.github.io/t/?c=CODE
+   The first three questions are shown here; the rest are in the app. One
+   file, no build. Always dark, with the dark colours from ../site.css. */
+:root {
+  color-scheme: dark;
+  --bg-page: #14161a;
+  --bg: #1e2127;
+  --bg-hover: #262a32;
+  --text: #e9ecef;
+  --muted: #a6adbb;
+  --border: #2c3038;
+  --accent: #748ffc;
+  --accent-hover: #91a7ff;
+  --on-accent: #14161a;
+  --ok-border: #51cf66;
+  --ok-fill: #16301c;
+  --ok-text: #69db7c;
+  --bad-border: #ff6b6b;
+  --bad-fill: #3a1d1f;
+  --bad-text: #ff8787;
+  --radius: 12px;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg-page);
+  color: var(--text);
+  font: 400 17px/1.5 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.page {
+  max-width: 560px;
+  margin: 0 auto;
+  min-height: 100dvh;
+  padding: max(20px, env(safe-area-inset-top)) 20px max(28px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.brand { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 15px; font-weight: 600; text-decoration: none; }
+.brand img { width: 28px; height: 28px; border-radius: 7px; }
+.meta { color: var(--muted); font-size: 15px; margin: 0; }
+h1 { font-size: 26px; line-height: 1.2; margin: 0; text-wrap: balance; }
+.track { height: 6px; border-radius: 3px; background: var(--bg); overflow: hidden; }
+.bar { height: 100%; width: 0; background: var(--accent); border-radius: 3px; transition: width 300ms var(--ease-out); }
+.q { font-size: 20px; line-height: 1.4; font-weight: 600; margin: 0; text-wrap: pretty; }
+.options { display: grid; gap: 10px; }
+.option, .field {
+  width: 100%;
+  min-height: 52px;
+  text-align: left;
+  padding: 14px 16px;
+  background: var(--bg);
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+}
+.option { cursor: pointer; transition: transform 120ms var(--ease-out), background 120ms; }
+.option:active:not(:disabled) { transform: scale(0.98); }
+.option:disabled { cursor: default; }
+.option.right { border-color: var(--ok-border); background: var(--ok-fill); }
+.option.wrong { border-color: var(--bad-border); background: var(--bad-fill); }
+.field { border-color: var(--border); }
+.btn {
+  display: flex; align-items: center; justify-content: center;
+  width: 100%; min-height: 52px; padding: 12px 18px;
+  border: 0; border-radius: var(--radius);
+  background: var(--accent); color: var(--on-accent);
+  font-weight: 700; text-decoration: none; cursor: pointer;
+  transition: transform 120ms var(--ease-out), background 120ms;
+}
+.btn:active { transform: scale(0.98); }
+.btn.quiet { background: var(--bg); color: var(--text); font-weight: 600; }
+.btn:disabled { opacity: 0.5; cursor: default; }
+@media (hover: hover) {
+  .option:hover:not(:disabled) { background: var(--bg-hover); }
+  .btn:hover:not(:disabled):not(.quiet) { background: var(--accent-hover); }
+}
+.mark { font-weight: 700; margin: 0; }
+.mark.right { color: var(--ok-text); }
+.mark.wrong { color: var(--bad-text); }
+.explain { color: var(--muted); margin: 0; }
+.stack { display: grid; gap: 12px; }
+.gate { margin: auto 0; display: grid; gap: 14px; text-align: center; }
+.gate h1 { font-size: 30px; }
+.gate p { margin: 0; color: var(--muted); }
+.code { font-variant-numeric: tabular-nums; letter-spacing: 0.12em; color: var(--text); font-weight: 700; }
+.small { font-size: 14px; color: var(--muted); margin: 0; }
+[hidden] { display: none !important; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <a class="brand" href="../"><img src="../icon.png" alt="">Deskmate</a>
+
+  <section id="loading" class="gate"><p>Loading the test…</p></section>
+
+  <section id="missing" class="gate" hidden>
+    <h1>That test isn't here</h1>
+    <p>The link may be cut off, or the test was deleted. Ask for it again.</p>
+  </section>
+
+  <section id="quiz" class="stack" hidden>
+    <p class="meta" id="meta"></p>
+    <div class="track"><div class="bar" id="bar"></div></div>
+    <p class="q" id="question"></p>
+    <div class="options" id="options"></div>
+    <div class="stack" id="feedback" hidden>
+      <p class="mark" id="mark"></p>
+      <p class="explain" id="explain"></p>
+      <button class="btn" id="next" type="button">Next</button>
+    </div>
+  </section>
+
+  <section id="gate" class="gate" hidden>
+    <p id="gate-score"></p>
+    <h1 id="gate-title"></h1>
+    <p>Get the app to finish it and see your score.</p>
+    <a class="btn" id="get" href="#">Get Deskmate for iPhone</a>
+    <a class="btn quiet" id="open" href="#">I have the app: open the test</a>
+    <p class="small">In the app, the code is <span class="code" id="gate-code"></span></p>
+    <p class="small" id="other" hidden>Deskmate's phone app is on iPhone for now. On a computer, get it at <a href="../" style="color: var(--accent)">getdeskmate.github.io</a>.</p>
+  </section>
+</main>
+
+<script>
+(function () {
+  // Where "Get Deskmate for iPhone" goes: the TestFlight link, then the App
+  // Store one. Empty until the app is out, and the button says so.
+  var APP_LINK = '';
+
+  var API = 'https://girejbzqcnxxnhglorku.supabase.co/rest/v1/rpc/';
+  var KEY = 'sb_publishable_e6NNvc5-X2o_CG129Zl70Q_inKyNtR7';
+  var code = (new URLSearchParams(location.search).get('c') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12);
+  // Made up fresh on every visit and kept nowhere: it only ties "saw the
+  // preview" to "tapped get the app" for this one page view.
+  var visit = 'web' + Math.random().toString(16).slice(2, 14) + Date.now().toString(16);
+
+  var $ = function (id) { return document.getElementById(id); };
+  var show = function (id) {
+    ['loading', 'missing', 'quiz', 'gate'].forEach(function (s) { $(s).hidden = s !== id; });
+  };
+  var rpc = function (name, body) {
+    return fetch(API + name, {
+      method: 'POST',
+      headers: { apikey: KEY, 'content-type': 'application/json' },
+      body: JSON.stringify(body)
+    });
+  };
+  var count = function (event) {
+    try { rpc('log_share_event', { p_install: visit, p_event: event, p_code: code }).catch(function () {}); } catch (e) {}
+  };
+
+  var test = null, index = 0, right = 0;
+
+  // "3/4", "0.75" and "Mitosis." against "mitosis": the same loose check the app makes.
+  var loose = function (t) { return String(t).toLowerCase().replace(/[\s,]+/g, ' ').replace(/^[\s"']+|[\s"'.!?]+$/g, '').trim(); };
+  var number = function (t) {
+    t = String(t).replace(/[\s,$%]/g, '');
+    if (/^-?\d*\.?\d+$/.test(t)) return Number(t);
+    var f = t.match(/^(-?\d+)\/(\d+)$/);
+    return f && Number(f[2]) !== 0 ? Number(f[1]) / Number(f[2]) : null;
+  };
+  var typedRight = function (q, typed) {
+    return (q.accept || []).some(function (a) {
+      if (q.check === 'exact') return typed.trim() === String(a).trim();
+      if (loose(typed) === loose(a)) return true;
+      var x = number(typed), y = number(a);
+      return x !== null && y !== null && Math.abs(x - y) < 1e-9;
+    });
+  };
+
+  function marked(q, isRight) {
+    if (isRight) right++;
+    $('mark').textContent = isRight ? 'Right' : q.type === 'input' ? 'Not quite. Answer: ' + q.accept[0] : 'Not quite';
+    $('mark').className = 'mark ' + (isRight ? 'right' : 'wrong');
+    $('explain').textContent = q.explain || '';
+    $('explain').hidden = !q.explain;
+    $('next').textContent = index + 1 < test.questions.length ? 'Next' : 'Keep going';
+    $('feedback').hidden = false;
+    $('bar').style.width = ((index + 1) / test.total * 100) + '%';
+    $('next').focus({ preventScroll: true });
+  }
+
+  function ask() {
+    var q = test.questions[index];
+    $('meta').textContent = (test.class_name ? test.class_name + ' · ' : '') + test.title + ' · ' + (index + 1) + ' of ' + test.total;
+    $('question').textContent = q.q;
+    $('feedback').hidden = true;
+    var box = $('options');
+    box.textContent = '';
+    if (q.type === 'input') {
+      var field = document.createElement('input');
+      field.className = 'field';
+      field.placeholder = 'Type your answer';
+      field.autocapitalize = 'none';
+      field.autocomplete = 'off';
+      field.setAttribute('aria-label', 'Your answer');
+      var check = document.createElement('button');
+      check.className = 'btn';
+      check.type = 'button';
+      check.textContent = 'Check';
+      var go = function () {
+        if (!field.value.trim() || field.disabled) return;
+        field.disabled = true;
+        check.hidden = true;
+        marked(q, typedRight(q, field.value));
+      };
+      check.onclick = go;
+      field.onkeydown = function (e) { if (e.key === 'Enter') go(); };
+      box.append(field, check);
+      return;
+    }
+    q.options.forEach(function (text, i) {
+      var b = document.createElement('button');
+      b.className = 'option';
+      b.type = 'button';
+      b.textContent = text;
+      b.onclick = function () {
+        Array.prototype.forEach.call(box.children, function (o, j) {
+          o.disabled = true;
+          if (j === q.answer) o.classList.add('right');
+          else if (j === i) o.classList.add('wrong');
+        });
+        marked(q, i === q.answer);
+      };
+      box.append(b);
+    });
+  }
+
+  function gate() {
+    var left = test.total - test.questions.length;
+    $('gate-score').textContent = right + ' of ' + test.questions.length + ' right so far';
+    $('gate-title').textContent = left > 0 ? left + ' more question' + (left === 1 ? '' : 's') + ' in the app' : 'Take the whole test in the app';
+    $('gate-code').textContent = code;
+    var iphone = /iPhone|iPad|iPod/.test(navigator.userAgent);
+    $('other').hidden = iphone;
+    var get = $('get');
+    if (APP_LINK) get.href = APP_LINK;
+    else {
+      get.removeAttribute('href');
+      get.setAttribute('aria-disabled', 'true');
+      get.style.opacity = '0.5';
+      get.textContent = 'Deskmate for iPhone is almost out';
+    }
+    get.onclick = function () { count('web_get_app'); };
+    $('open').href = 'schoolhub://t?c=' + code;
+    $('open').hidden = !iphone;
+    show('gate');
+  }
+
+  $('next').onclick = function () {
+    index++;
+    if (index < test.questions.length) ask(); else gate();
+  };
+
+  if (!code) { show('missing'); return; }
+  rpc('preview_shared_test', { p_code: code })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (data) {
+      if (!data || !Array.isArray(data.questions) || !data.questions.length) { show('missing'); return; }
+      test = data;
+      document.title = data.title + ' · Deskmate';
+      count('web_preview');
+      show('quiz');
+      ask();
+    })
+    .catch(function () { show('missing'); });
+})();
+</script>
+</body>
+</html>
